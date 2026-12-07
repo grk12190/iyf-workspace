@@ -37,3 +37,18 @@ Vercel CLI signed in, `vercel deploy --prod` from this folder does the same.
 When a new `IYF_Teacher_Workspace.html` lands, copy its `<script type="module">`
 body into `public/workspace/app.js` and its `<style>` body into
 `src/app/workspace.css`, then rebuild.
+
+## Shared edits
+
+Teacher edits save for everyone through `/api/db/<collection>` and
+`/api/db/<collection>/<id>`, backed by a private Vercel Blob store connected
+to the project (`BLOB_READ_WRITE_TOKEN`). `src/lib/shared-db.ts` gives the
+bundle the database it expects, so the bundle itself needs no change.
+
+- Saving a project needs the teacher code in the `EDIT_CODE` environment
+  variable. The browser asks for it once and remembers it.
+- A save sends the version it loaded. If another teacher saved in between,
+  the API answers 409 and the teacher chooses whose version to keep.
+- Every save is also copied to `history/<collection>/<id>/` in the Blob
+  store, so any earlier version can be restored.
+- The plain-language guide for teachers and the site owner is at `/guide`.

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { installSharedDb } from "@/lib/shared-db";
 
 const BUNDLE_SRC = "/workspace/app.js";
 
@@ -21,6 +22,9 @@ export default function WorkspaceApp() {
       `script[src="${BUNDLE_SRC}"]`,
     );
     if (existing) return;
+
+    // Teacher edits save to the site's shared storage, not one browser.
+    installSharedDb();
 
     const script = document.createElement("script");
     script.type = "module";
