@@ -95,7 +95,7 @@ export default function GuidePage() {
         <Section id="edit" eyebrow="For teachers" title="Fix something for every teacher">
           <Steps
             items={[
-              <>Click the {b("pencil")} at the top right. Every heading, sentence, slide bullet and handout prompt becomes editable.</>,
+              <>Editing is already on (the top right reads {b("Editing is on")}). Every heading, sentence, slide bullet and handout prompt can be changed in place.</>,
               <>Click into the text, type your change and click away. The {b("Save")} button turns on.</>,
               <>Click {b("Save")}. The first time you save on a computer, the site asks for the {b("IYF teacher code")}. Enter it once and that computer remembers it.</>,
               <>A message confirms {b("Changes saved for everyone")}. Every teacher who opens or reloads the project now sees your version.</>,
